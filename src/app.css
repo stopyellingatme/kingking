@@ -1,28 +1,132 @@
-@import "@fontsource/fira-mono";
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import '@fontsource/fira-mono';
+@import 'tailwindcss';
 
-@layer utilities {
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--font-mono: 'Fira Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--animate-blob: blob 7s infinite;
+	--animate-flow: flow 20s linear infinite;
+	--animate-tk-spin: tk-spin 14s linear infinite;
+	--animate-tk-sheen: tk-sheen 7s ease-in-out infinite;
+
+	/* Use on an element that is twice as wide as its parent and holds the strip two times. */
+	@keyframes flow {
+		to {
+			transform: translateX(-50%);
+		}
+	}
+
+	@keyframes tk-spin {
+		from {
+			--tk-angle: 300deg;
+		}
+		to {
+			--tk-angle: 660deg;
+		}
+	}
+
+	/* A band of light moves across the text, then waits. */
+	@keyframes tk-sheen {
+		0% {
+			background-position:
+				100% 0,
+				0 0;
+		}
+		45%,
+		100% {
+			background-position:
+				0% 0,
+				0 0;
+		}
+	}
+
+	@keyframes blob {
+		0%,
+		100% {
+			transform: translate(0, 0) scale(1);
+		}
+		25% {
+			transform: translate(20px, -50px) scale(1.1);
+		}
+		50% {
+			transform: translate(0, 20px) scale(1);
+		}
+		75% {
+			transform: translate(-20px, -15px) scale(0.9);
+		}
+	}
 }
 
-.animation-delay-1000 {
-	animation-delay: 1s;
-}
-.animation-delay-2000 {
-	animation-delay: 2s;
-}
-.animation-delay-3000 {
-	animation-delay: 3s;
-}
-.animation-delay-4000 {
-	animation-delay: 4s;
-}
-.animation-delay-5000 {
-	animation-delay: 5s;
+/* A transition with a small overshoot, so changes in size bounce. */
+@utility bouncy {
+	transition-property: height, width, transform;
+	transition-duration: 500ms;
+	transition-timing-function: cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.opti-gradient-01 {
+@utility btn {
+	cursor: pointer;
+	user-select: none;
+	border: 1px solid currentColor;
+	padding: 0.25rem 0.5rem;
+	transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+
+	&:hover,
+	&[aria-pressed='true'] {
+		background-color: var(--color-black);
+		color: var(--color-white);
+	}
+
+	@variant dark {
+		&:hover,
+		&[aria-pressed='true'] {
+			background-color: var(--color-white);
+			color: var(--color-black);
+		}
+	}
+
+	&:active {
+		transform: scale(0.92);
+	}
+}
+
+/* A registered property can animate, so the conic gradient can turn. */
+@property --tk-angle {
+	syntax: '<angle>';
+	inherits: true;
+	initial-value: 300deg;
+}
+
+@utility bg-tk-conic {
+	background-image: conic-gradient(
+		from var(--tk-angle),
+		var(--color-red-400),
+		var(--color-amber-100),
+		var(--color-sky-500),
+		var(--color-blue-300),
+		var(--color-purple-600),
+		var(--color-pink-500),
+		var(--color-rose-600),
+		var(--color-red-400)
+	);
+}
+
+@utility tk-sheen {
+	background-image:
+		linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.85) 50%, transparent 60%),
+		linear-gradient(to bottom right, var(--color-gray-600), var(--color-white));
+	background-size:
+		300% 100%,
+		100% 100%;
+	background-repeat: no-repeat;
+	background-clip: text;
+	color: transparent;
+}
+
+.opti-01,
+.opti-02 {
 	background: linear-gradient(
 		to right,
 		#f20019,
@@ -46,38 +150,12 @@
 		#015ad5,
 		#00a6f1
 	);
-}
-
-.opti-01 {
-	background: linear-gradient(
-		to right,
-		rgb(242, 0, 25),
-		rgb(51, 19, 122),
-		rgb(22, 20, 21),
-		rgb(34, 36, 35),
-		rgb(3, 51, 180),
-		rgb(1, 90, 213),
-		rgb(0, 166, 241),
-		rgb(151, 215, 233),
-		rgb(249, 245, 242),
-		rgb(249, 245, 242),
-		rgb(251, 189, 0),
-		rgb(247, 109, 2),
-		rgb(242, 0, 25),
-		rgb(119, 14, 125),
-		rgb(34, 36, 35),
-		rgb(22, 20, 21),
-		rgb(28, 33, 33),
-		rgb(3, 51, 180),
-		rgb(1, 90, 213),
-		rgb(0, 166, 241)
-	);
 	background-size: 400% 400%;
 	animation: gradient 10s ease infinite;
 }
 
 .opti-02 {
-	background: linear-gradient(
+	background-image: linear-gradient(
 		to left,
 		#f20019,
 		#33137a,
@@ -100,8 +178,7 @@
 		#015ad5,
 		#00a6f1
 	);
-	background-size: 400% 400%;
-	animation: gradient 15s ease infinite;
+	animation-duration: 15s;
 }
 
 @keyframes gradient {
@@ -117,28 +194,36 @@
 }
 
 @keyframes YtoM {
-	from { border-color: yellow; }
-	to { border-color: magenta; }
+	from {
+		color: yellow;
+	}
+	to {
+		color: magenta;
+	}
 }
-@keyframes CtoM {
-	from { border-color: cyan; }
-	to { border-color: magenta; }
-}
-
 @keyframes CtoY {
-	from { border-color: cyan; }
-	to { border-color: yellow; }
+	from {
+		color: cyan;
+	}
+	to {
+		color: yellow;
+	}
 }
-@keyframes MtoY {
-	from { border-color: magenta; }
-	to { border-color: yellow; }
+@keyframes MtoC {
+	from {
+		color: magenta;
+	}
+	to {
+		color: cyan;
+	}
 }
 
-@keyframes MtoC {
-	from { border-color: magenta; }
-	to { border-color: cyan; }
-}
-@keyframes YtoC {
-	from { border-color: yellow; }
-	to { border-color: cyan; }
+/* Stop the animations for visitors who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
 }

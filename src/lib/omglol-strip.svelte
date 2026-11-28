@@ -5,7 +5,7 @@
 
 	const STATUS_API = "https://api.omg.lol/address/tk/statuses/";
 
-	let status: Status | null = null;
+	let status = $state<Status | null>(null);
 
 	onMount(async () => {
 		try {

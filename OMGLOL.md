@@ -4,8 +4,7 @@ This branch links kingking.io to the omg.lol address `tk`.
 
 ## What the branch adds
 
-- `src/app.html` has three `rel="me"` links: `tk.omg.lol`, `social.lol/@tk`, and GitHub.
-- `src/app.html` has a comment placeholder for the proven.lol proof. Replace it at go-live.
+- `src/app.html` has five `rel="me"` links: `tk.omg.lol`, `blog.kingking.io`, `social.lol/@tk`, Bluesky, and GitHub. It also has the blog RSS link.
 - `src/lib/omglol-strip.svelte` is a quiet strip. It links to the blog, Now, and `tk.omg.lol`.
 - The strip shows the latest status from the public omg.lol API.
 - The strip fetches only in `onMount`. Static prerendering is safe.
