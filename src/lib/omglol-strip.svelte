@@ -17,7 +17,7 @@
 			status = {
 				emoji: first.emoji ?? "",
 				content: first.content ?? "",
-				url: first.external_url ?? `https://tk.omg.lol/statuses/${first.id}`
+				url: `https://tk.status.lol/${first.id}`
 			};
 		} catch {
 			// Fail quietly. The strip then shows only the links.
