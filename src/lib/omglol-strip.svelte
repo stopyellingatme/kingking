@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { onMount } from "svelte";
+	import { onMount } from 'svelte';
 
 	type Status = { emoji: string; content: string; url: string };
 
-	const STATUS_API = "https://api.omg.lol/address/tk/statuses/";
+	const STATUS_API = 'https://api.omg.lol/address/tk/statuses/';
 
 	let status = $state<Status | null>(null);
 
@@ -15,8 +15,8 @@
 			const first = body?.response?.statuses?.[0];
 			if (!first) return;
 			status = {
-				emoji: first.emoji ?? "",
-				content: first.content ?? "",
+				emoji: first.emoji ?? '',
+				content: first.content ?? '',
 				url: `https://tk.status.lol/${first.id}`
 			};
 		} catch {
